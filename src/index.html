@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>遗迹狂飙 · 雨后晴空</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#09262a">
+<meta name="description" content="驾驶橙色 63 号赛车穿越雨后遗迹，漂移蓄力，飞越断桥，沿 1200 米丛林赛道冲向黄金神殿。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23072529' width='32' height='32' rx='6'/%3E%3Cpath d='M5 8h7l5 8-5 8H5l5-8zm11 0h7l5 8-5 8h-7l5-8z' fill='%23ffb31e'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body data-mode="ready">
+<canvas id="world" aria-label="遗迹狂飙三维赛道"></canvas>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" aria-hidden="true">
+<defs>
+  <symbol id="snd" viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/><path d="M15.8 8Q19 12 15.8 16M18.5 4.6Q25 12 18.5 19.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.1"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h3l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15 9l6 6m0-6-6 6" stroke="currentColor" stroke-linecap="round" stroke-width="2.3"/></symbol>
+  <symbol id="fs" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" stroke="currentColor" fill="none" stroke-width="2.3"/></symbol>
+  <symbol id="exitfs" viewBox="0 0 24 24"><path d="M10 4v6H4m16 0h-6V4m0 16v-6h6M4 14h6v6" stroke="currentColor" fill="none" stroke-width="2.3"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z" fill="currentColor"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="2"/><path d="M9.2 9c.6-4 6.7-3.6 5.8.4-.4 1.9-3.1 2.1-3.1 4.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.3"/><circle cx="12" cy="17" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.5"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 0L2 14h7l-1 10 14-15h-8l2-9" fill="currentColor"/></symbol>
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M3 2h2v21H3zM6 3h15v12H6z" fill="currentColor"/><path d="M6 3h4v4H6zm8 0h4v4h-4zm-4 4h4v4h-4zm8 0h3v4h-3zM6 11h4v4H6zm8 0h4v4h-4z" fill="#173232"/></symbol>
+  <symbol id="go" viewBox="0 0 42 32"><path fill="currentColor" d="M0 1h12l10 15-10 15H0l10-15zm18 0h12l10 15-10 15H18l10-15z"/></symbol>
+  <symbol id="cup" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2h12v2h5v3c0 5-4 7-7 7l-3 3v2l5 1v2H6v-2l5-1v-2l-3-3C4 14 1 11 1 7V4h5zm0 4H3q0 5 4 6zm12 0-1 6q4-1 4-6z"/></symbol>
+</defs></svg>
+<div class="shade"></div><div id="flash"></div><div id="danger"></div>
+<nav id="actions">
+  <button id="how" aria-label="玩法说明" title="玩法说明"><svg><use href="#help"/></svg></button>
+  <button id="sound" aria-label="关闭声音" title="关闭声音"><svg><use href="#snd"/></svg></button>
+  <button id="fullscreen" aria-label="全屏" title="全屏"><svg><use href="#fs"/></svg></button>
+  <button id="pauseBtn" aria-label="暂停" title="暂停 Esc"><svg><use href="#pause"/></svg></button>
+</nav>
+<main id="menu">
+  <div class="hero">
+    <div class="serial"><span></span><b>RUIN RUSH</b><i></i></div>
+    <h1 aria-label="遗迹狂飙"><span aria-hidden="true">遗迹</span><em aria-hidden="true">狂飙</em></h1>
+    <div class="subtitle"><i></i>雨 后 晴 空<i></i></div>
+    <div class="track"><svg><use href="#flag"/></svg><span id="trackName">黄金神殿</span> <u></u> <strong id="trackLength">1200</strong> 米</div>
+    <button class="go" id="start"><b>开始挑战</b><svg><use href="#go"/></svg></button>
+    <div id="record"><svg><use href="#cup"/></svg><span id="bestLabel">最佳成绩</span><b>--</b></div>
+  </div>
+  <div id="guides">
+    <span class="keys"><kbd>←</kbd><kbd>→</kbd>变道 / 漂移</span><span class="keys"><kbd>空格</kbd>跳跃</span>
+    <span class="keys"><kbd>Shift</kbd>氮气加速</span><span class="keys"><kbd>↓</kbd>制动</span>
+    <span class="keys orbit-key">拖动鼠标看车</span>
+    <span class="swipe">拖动看车　·　左右变道或漂移　·　上滑跳跃　·　点氮气表</span>
+  </div>
+</main>
+<section id="hud" hidden>
+  <div class="place">
+    <div class="place-label"><svg><use href="#flag"/></svg><span id="stage"></span></div>
+    <div class="distance"><strong id="dist"></strong><em> / 1200 M</em></div>
+    <div class="course"><div id="progress"></div><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div id="clock"></div>
+  <div class="speed"><strong id="speed"></strong><span>KM/H</span><div class="rev"><i id="rev"></i></div></div>
+  <button id="charge" type="button" aria-keyshortcuts="Shift" aria-label="使用氮气加速" title="氮气加速 Shift">
+    <div><svg><use href="#bolt"/></svg><span id="nitroLabel">氮气</span><strong id="energy">100</strong><em>%</em></div>
+    <div class="cells"><div id="nitro"></div></div>
+  </button>
+  <div id="bridgeMeter" hidden><div>飞跃蓄力 <b id="bridgeEnergy"></b></div><div class="bridgeTrack"><i id="bridgeFill"></i></div></div>
+  <div id="cue" hidden><div id="cueTitle"></div><div id="cueText"></div>
+    <div id="timing" hidden><div></div><i></i></div></div>
+  <div id="notice"></div>
+  <div id="catch" hidden>塌方逼近</div>
+  <div id="collapseBar"><svg viewBox="0 0 30 20"><path d="M1 18 9 4l5 6 4-9 11 17H1z" fill="currentColor"/><path d="m12 10 4 2-1 4 5 2" fill="none" stroke="#162933" stroke-width="2"/></svg><div id="gap"></div><b id="tail"></b></div>
+</section>
+<div id="modal" hidden>
+  <section id="guide" class="card" hidden>
+    <button id="closeHelp" class="mini" title="关闭" aria-label="关闭说明"><svg><use href="#close"/></svg></button>
+    <div class="serial"><span></span>HOW TO RACE</div><h2>驾驶指南</h2>
+    <div class="rule"><b>01</b><div><h3>变道避障</h3><p>按 ← → 或左右滑，避开路障和落石。下滑或按 ↓ 制动，留意身后的塌方。</p></div></div>
+    <div class="rule"><b>02</b><div><h3>飞越石栏</h3><p>指针进入青色区时，按空格或上滑起跳。对准最亮的区域，完美飞越可得 500 分。</p></div></div>
+    <div class="rule"><b>03</b><div><h3>喷射与漂移</h3><p>按 Shift 或点氮气表加速 1.5 秒。入弯时对准金色区，向弯道方向按键或滑动，为飞跃蓄力。</p></div></div>
+    <div class="rule"><b>04</b><div><h3>断桥豪赌</h3><p>按 ← 再按空格或 ↑，手机左滑再上滑。左线飞跃后在中道着陆，蓄力越多冲刺越久。不操作走右线。</p></div></div>
+    <button class="go" id="got"><b>知道了</b><svg><use href="#go"/></svg></button>
+  </section>
+  <section id="results" class="card" hidden>
+    <div class="serial"><span></span><div id="status"></div></div>
+    <h2 id="title"></h2>
+    <p id="summary"></p>
+    <div class="result-stats">
+      <div><small>已行驶</small><b id="meters"></b></div>
+      <div><small>用时</small><b id="elapsed"></b></div>
+      <div><small>积分</small><b id="points"></b></div>
+    </div>
+    <div class="rundown"><div>飞越 <b id="clears"></b></div><div>完美漂移 <b id="perfect"></b></div><div>撞击 <b id="hits"></b></div></div>
+    <div id="bestline"></div>
+    <button class="go" id="again"><b>重新挑战</b><svg><use href="#go"/></svg></button>
+    <button class="link" id="home">返回看车</button>
+  </section>
+</div>
+<div id="loading"><b>RUIN <em>RUSH</em></b><div><i></i></div><span>正在进入丛林…</span></div>
+<script>/*APP*/</script></body></html>

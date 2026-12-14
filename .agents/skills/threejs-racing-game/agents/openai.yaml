@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js 3D 赛车游戏"
+  short_description: "制作与调试 Three.js 街机赛车，设计赛道、声画反馈和电影镜头"
+  default_prompt: "用 $threejs-racing-game 制作一款原创的海岸竞速游戏，提供可玩的首段赛道和可复现的试跑结果。"

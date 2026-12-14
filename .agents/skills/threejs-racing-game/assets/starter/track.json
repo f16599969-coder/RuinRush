@@ -1,0 +1,20 @@
+{
+  "name": "盐湾冲刺",
+  "length": 540,
+  "cruise": 25,
+  "laneWidth": 3.4,
+  "jump": { "span": 26, "peak": 2.6, "margin": 2.3 },
+  "nitro": { "duration": 1.5, "gain": 6 },
+  "events": [
+    { "at": 82, "type": "barrier", "height": 1 },
+    { "at": 146, "type": "turn", "dir": -1, "angle": 0.72, "span": 56 },
+    { "at": 227, "type": "block", "lanes": [0] },
+    { "at": 284, "type": "block", "lanes": [-1, 1] },
+    { "at": 361, "type": "turn", "dir": 1, "angle": 0.92, "span": 66 },
+    { "at": 486, "type": "barrier", "height": 1.6 }
+  ],
+  "inputs": [
+    [28,"nitro"], [69,"jump"], [146,"left"], [202,"right"],
+    [259,"left"], [361,"right"], [406,"nitro"], [473,"jump"]
+  ]
+}

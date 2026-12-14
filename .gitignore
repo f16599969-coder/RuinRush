@@ -1,0 +1,41 @@
+# Dependencies and local settings
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.log
+*.blend[0-9]*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Game builds and captured runs
+/play/index.html
+/dist/
+/qa/
+/preview/
+/release/
+/sites/
+/wechat/
+
+# Audio processing and movies. Keep the CC0 FLAC instrument and demo clip.
+*.pcm
+*.zip
+*.7z
+/darkscore/output/
+/darkscore/work/
+/darkscore/stems/
+/darkscore/qa/
+/darkscore/engine/*.json
+/darkscore/drums/*.wav
+/trailer/audio/*.wav
+/trailer/work/
+/trailer/output/
+/trailer/stills/
+

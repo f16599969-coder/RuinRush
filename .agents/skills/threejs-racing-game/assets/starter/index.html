@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>盐湾冲刺</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#07313f;color:#fff9e6;font:600 15px system-ui,sans-serif;touch-action:none;user-select:none}
+canvas{display:block;width:100vw;height:100dvh}
+header,footer,#message{position:fixed;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px max(4vw,env(safe-area-inset-left))}
+header{top:0;background:linear-gradient(#06252db5,transparent);padding-top:max(16px,env(safe-area-inset-top))}
+footer{bottom:0;padding-bottom:max(16px,env(safe-area-inset-bottom));justify-content:center;flex-wrap:wrap}
+strong{font:italic 900 clamp(22px,4vw,44px)/1 system-ui;font-variant-numeric:tabular-nums}
+small{display:block;letter-spacing:.08em;font-size:12px}
+#message{top:16%;justify-content:center;pointer-events:none;text-align:center}
+#message>div{padding:10px 18px;background:#062a34e3;border-left:5px solid #ffe282;max-width:94vw}
+#title{font-size:clamp(20px,4vw,36px);font-weight:900;color:#ffedab}
+#detail{font-size:clamp(12px,2vw,16px);margin-top:3px}
+button{font:inherit;color:inherit;padding:11px 16px;min-height:44px;border-radius:12px;border:1px solid #fff6;background:#042830d9;cursor:pointer;touch-action:manipulation}
+button:active{background:#157786}
+button#start{background:#ffda76;color:#07313f;border:0;font-size:18px;padding:12px 30px}
+#controls{display:flex;gap:6px}
+[hidden]{display:none!important}
+@media(max-width:500px){button{padding:10px;font-size:14px}header{gap:5px}small{font-size:10px}}
+@media(min-aspect-ratio:11/10){#message{top:5%;padding:5px}#message>div{padding:5px 12px}#title{font-size:22px}#detail{font-size:13px}}
+@media(max-height:450px){#message{top:3%;padding:5px}#message>div{padding:5px 10px}#title{font-size:18px}footer{padding-bottom:5px}}
+@media(max-height:450px) and (max-width:760px){#message{top:18%}}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<header>
+  <div><strong id="speed">00</strong><small>KM/H</small></div>
+  <div style="flex:1"><small id="distance"></small><small id="time"></small></div>
+  <button id="music">声音开</button><button id="pause" hidden>暂停</button>
+</header>
+<div id="message" aria-live="polite"><div><div id="title">准备赛道…</div><div id="detail"></div></div></div>
+<footer>
+<button id="start" hidden>发车　↵</button>
+<div id="controls" hidden>
+<button data-action="left">◀ 左</button><button data-action="right">右 ▶</button>
+<button data-action="jump">跳跃</button><button data-action="nitro" id="nitro">氮气</button>
+</div>
+</footer>
+<script type="module">
+import('./main.mjs').catch(e => {
+  document.getElementById('title').textContent = '无法启动赛道';
+  document.getElementById('detail').textContent = e.message;
+  console.error(e);
+});
+</script>
+</body>
+</html>
